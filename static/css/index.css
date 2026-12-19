@@ -202,6 +202,7 @@ img {
 .hero-content {
   position: relative;
   z-index: 2;
+  container-type: inline-size;
   padding-block: 5.25rem 4.75rem;
   text-align: center;
 }
@@ -247,12 +248,80 @@ img {
 
 .hero-subtitle {
   max-width: 900px;
-  margin: 1.35rem auto 2rem;
+  margin: 1.35rem auto 0;
   color: #2d3944;
   font-size: clamp(1.15rem, 2.3vw, 1.65rem);
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.35;
+  text-wrap: balance;
+}
+
+.publication-venue {
+  --venue-red: #7f1d1d;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 0.85em 0.6em;
+  margin: 1.6rem auto;
+  color: #000;
+  font-size: clamp(1rem, 1.5vw, 1.175rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.publication-venue > * {
+  text-box: trim-both cap alphabetic;
+}
+
+.venue-divider {
+  color: #a9b5c0;
+  font-weight: 400;
+}
+
+.publication-venue strong {
+  color: var(--venue-red);
+  font-size: 1.1em;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.publication-venue::before,
+.publication-venue::after {
+  content: "";
+  width: min(100%, 3.5em);
+  height: 2px;
+  opacity: 0.45;
+}
+
+.publication-venue::before {
+  justify-self: end;
+  background: linear-gradient(to right, transparent, currentColor);
+}
+
+.publication-venue::after {
+  background: linear-gradient(to left, transparent, var(--venue-red));
+}
+
+@container (max-width: 39rem) {
+  .publication-venue {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .venue-name {
+    grid-area: 1 / 1 / 2 / -1;
+    overflow-wrap: anywhere;
+  }
+
+  .venue-divider {
+    display: none;
+  }
+
+  .publication-venue strong {
+    font-size: 1.2em;
+  }
 }
 
 .authors {
@@ -314,9 +383,14 @@ sup {
   font-size: 0.92rem;
 }
 
-.affiliation-line-break {
-  width: 100%;
-  height: 0;
+.affiliations abbr {
+  text-decoration: none;
+}
+
+@container (max-width: 47rem) {
+  .affiliations {
+    max-width: 30rem;
+  }
 }
 
 .contribution {
@@ -1679,18 +1753,6 @@ sup {
 
   .authors {
     font-size: 1.02rem;
-  }
-
-  .affiliations {
-    display: block;
-  }
-
-  .affiliations span {
-    display: block;
-  }
-
-  .affiliation-line-break {
-    display: none !important;
   }
 
   .contribution {
